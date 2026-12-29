@@ -37,6 +37,8 @@
     "principle_run": "{run}, then it's retired. You will not see your shirt on six people at the same party."
   },
   "site": {
-    "announcement": ""
+    "announcement": "",
+    "credit_name": "Ankit Luthra",
+    "credit_url": ""
   }
 }
