@@ -88,6 +88,14 @@ content:
             label: Announcement bar
             type: string
             description: Thin bar above the header on every page. Leave empty to hide. Tokens work here too.
+          - name: credit_name
+            label: Footer credit — name
+            type: string
+            description: Shown in the footer after "Made by".
+          - name: credit_url
+            label: Footer credit — link
+            type: string
+            description: Full address starting with https://. Leave empty to show the name without a link.
 
       - name: copy
         label: Wording

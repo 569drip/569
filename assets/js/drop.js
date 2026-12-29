@@ -18,6 +18,7 @@
      data-drop-show="live ..."   element visible only in the listed states
      data-drop-cta[="short"]     link whose label + href follow the state
      data-drop-countdown         timer renders here
+    data-credit                 footer credit; name + link from site settings
      <title data-drop-title>     templated document title
 
    Tokens in wording
@@ -68,7 +69,7 @@
       holding_body_sold_out: "Every piece sold. Get on the list and you'll hear about {next} first.",
       principle_run: "{run}, then it's retired. You will not see your shirt on six people at the same party."
     },
-    site: { announcement: "" }
+    site: { announcement: "", credit_name: "Ankit Luthra", credit_url: "" }
   };
 
   var params = new URLSearchParams(location.search);
@@ -248,6 +249,15 @@
     bar.textContent = text;
   }
 
+  function paintCredit() {
+    var url = String(cfg.site.credit_url || "").trim();
+    each("[data-credit]", function (el) {
+      el.textContent = cfg.site.credit_name;
+      // Only real web links: anything else leaves the name as plain text.
+      if (/^https?:\/\//i.test(url)) el.setAttribute("href", url); else el.removeAttribute("href");
+    });
+  }
+
   function paintPreview(s) {
     if (!previewing) return;
     var chip = document.querySelector("[data-drop-preview]");
@@ -283,6 +293,7 @@
     });
 
     paintAnnouncement(v);
+    paintCredit();
     paintPreview(s);
     syncCountdown(s);
 
